@@ -2,6 +2,10 @@
 
 A PyTorch implementation of a 2D U-Net baseline for segmenting white matter hyperintensities (WMH) in brain FLAIR MRI. This portfolio snapshot contains the original implementation and a description of the method.
 
+## Portfolio Release
+
+This repository is a code-only release of a project developed, trained, and evaluated in a separate private repository. Performance metrics and visualizations are withheld pending clarification of dataset redistribution permissions.
+
 ## Method
 
 - **Preprocessing.** Z-score normalize positive-intensity voxels within each FLAIR volume, zero-pad each axial slice to 256 × 256, and train on individual slices. Label 1 is the WMH target. Label 2 and padded pixels are excluded from the loss.
