@@ -1,10 +1,34 @@
 # White matter hyperintensity segmentation
 
-A PyTorch implementation of a 2D U-Net baseline for segmenting white matter hyperintensities (WMH) in brain FLAIR MRI. This portfolio snapshot contains the original implementation and a description of the method.
+A PyTorch implementation of a 2D U-Net baseline for segmenting white matter hyperintensities (WMH) in brain FLAIR MRI. The results below are from the completed run `2d-verified59-20261208`.
 
-## Portfolio Release
+## Held-out performance
 
-This repository is a code-only release of a project developed, trained, and evaluated in a separate private repository. Performance metrics and visualizations are withheld pending clarification of dataset redistribution permissions.
+Five-fold patient-level cross-validation covered 59 patients. Each patient contributed one held-out volume, evaluated with the checkpoint selected on that rotation’s separate validation fold. The table summarizes scores across all 59 held-out patients.
+
+| Metric | Mean | Median |
+| --- | ---: | ---: |
+| Dice | 0.8028 | 0.8348 |
+| HD95 (mm) | 5.26 | 3.00 |
+| Lesion precision | 0.7307 | 0.7500 |
+| Lesion recall | 0.7163 | 0.7097 |
+| Absolute lesion count error | 13.05 | 10 |
+
+## Training and evaluation figures
+
+![Training loss, validation loss, and validation Dice for all five folds](figures/training_curves.png)
+
+[Validation Dice curves](figures/validation_dice.png)
+
+![Aggregate distributions of held-out evaluation metrics](figures/metric_distributions.png)
+
+![Aggregate held-out lesion count analysis](figures/lesion_count_analysis.png)
+
+### Selected held-out segmentation overlays
+
+![Two anonymized held-out axial FLAIR slices with reference and prediction contours](figures/segmentation_overlays.png)
+
+The examples were selected near the lower and upper quartiles of held-out Dice. Each row shows the acquired axial slice with the largest reference WMH area for that example. Display changes include slice extraction, cropping, grayscale intensity windowing, and reference and prediction contours. The figure omits case labels and source image headers. Source imagery and annotations are from Kuijf et al., [DataverseNL v1.0](https://doi.org/10.34894/AECRSD), under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
 ## Method
 
@@ -49,7 +73,9 @@ For training with independently authorized inputs, call `src.train.train_fold` f
 
 ## Data and references
 
-The method was developed for FLAIR volumes from the WMH Segmentation Challenge. This snapshot contains no MRI data, annotations, fold assignments, weights, predictions, figures, or experimental results. Access and reuse of third-party material depend on the applicable dataset and challenge terms.
+The cohort comes from the WMH Segmentation Challenge. A mirror supplied all scans and masks. DataverseNL supplied the official checksum metadata. All 118 files used in this run (59 FLAIR scans and 59 reference masks) were rehashed and matched the published SHA-1 checksums for DataverseNL v1.0. Both files for Singapore/63 were excluded because its reference mask failed checksum verification.
+
+Dr. Hugo Kuijf offered his qualified opinion that the requested materials could be shared in a professional portfolio under the DataverseNL license. His response was informal guidance. The release relies on the published dataset license. The checksum comparison verifies file integrity against DataverseNL.
 
 - Ronneberger, Fischer, and Brox (2015). [U-Net: Convolutional Networks for Biomedical Image Segmentation](https://doi.org/10.1007/978-3-319-24574-4_28).
 - Kuijf et al. (2019). [Standardized Assessment of Automatic Segmentation of White Matter Hyperintensities and Results of the WMH Segmentation Challenge](https://doi.org/10.1109/TMI.2019.2905770).
@@ -57,4 +83,4 @@ The method was developed for FLAIR volumes from the WMH Segmentation Challenge. 
 
 ## License
 
-The [MIT License](LICENSE) applies only to the original project code in `src/`. Third-party dependencies and materials retain their own terms.
+The [MIT License](LICENSE) applies only to the original project code in `src/`. Dataset-derived material is credited to Kuijf et al., DataverseNL v1.0 ([DOI 10.34894/AECRSD](https://doi.org/10.34894/AECRSD)), under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Third-party dependencies retain their own terms.
